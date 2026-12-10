@@ -1,5 +1,6 @@
 (() => {
   const preview = document.querySelector('.notice-preview');
+  const frame = preview.querySelector('#notice-reader');
   const reader = preview.querySelector('#notice-pages');
   const pages = [...reader.querySelectorAll('img')];
   const firstPage = pages[0];
@@ -9,34 +10,97 @@
   const counter = preview.querySelector('#notice-current');
   const jump = preview.querySelector('#notice-jump');
   const pageNumber = preview.querySelector('#notice-page-number');
+  const fullscreen = preview.querySelector('#notice-fullscreen');
+  const background = [];
   let current = 0;
+  let pageHeight = 0;
+  let readingProgress = 0;
+
+  function pageTop(page) {
+    return page.offsetTop - firstPage.offsetTop;
+  }
 
   function syncCurrentPage() {
-    if (!preview.open || !reader.clientHeight) return;
+    if (!preview.open || !pageHeight || firstPage.offsetHeight !== pageHeight) return;
 
-    const readingLine = reader.scrollTop + firstPage.offsetTop + 1;
-    const following = pages.findIndex(page => page.offsetTop > readingLine);
+    const readingLine = reader.scrollTop;
+    const following = pages.findIndex(page => pageTop(page) > readingLine + 1);
     current = following === -1 ? pages.length - 1 : Math.max(0, following - 1);
+    readingProgress = Math.min(1, Math.max(0, (readingLine - pageTop(pages[current])) / pageHeight));
     const label = `${current + 1} / ${pages.length}쪽`;
     if (counter.value !== label) counter.value = label;
     previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
   }
 
-  function fitLastPage() {
+  function fitPages() {
     if (!preview.open || !reader.clientHeight) return;
 
     // Keep the last page reachable at the same reading line when it is shorter than the pane.
     const padding = Math.max(8, reader.clientHeight - firstPage.offsetTop - lastPage.offsetHeight);
     reader.style.setProperty('--notice-page-end-padding', `${padding}px`);
+    if (firstPage.offsetHeight !== pageHeight) {
+      // Keep the reading position when fullscreen changes the width of each page.
+      pageHeight = firstPage.offsetHeight;
+      reader.scrollTop = pageTop(pages[current]) + readingProgress * pageHeight;
+    }
     syncCurrentPage();
   }
 
   function goToPage(index) {
     const page = pages[index];
     if (!page) return;
-    reader.scrollTop = page.offsetTop - firstPage.offsetTop;
+    fitPages();
+    reader.scrollTop = pageTop(page);
     syncCurrentPage();
+  }
+
+  function syncFullscreen() {
+    const active = document.fullscreenElement === frame || frame.classList.contains('is-immersive');
+    fullscreen.textContent = active ? '전체화면 종료' : '전체화면';
+    fitPages();
+  }
+
+  function setImmersive(enabled) {
+    frame.classList.toggle('is-immersive', enabled);
+    document.body.classList.toggle('has-immersive-notice', enabled);
+    if (enabled) {
+      frame.setAttribute('role', 'dialog');
+      frame.setAttribute('aria-modal', 'true');
+      for (let element = frame; element !== document.body; element = element.parentElement) {
+        for (const sibling of element.parentElement.children) {
+          if (sibling === element || sibling.inert) continue;
+          sibling.inert = true;
+          background.push(sibling);
+        }
+      }
+    } else {
+      frame.setAttribute('role', 'region');
+      frame.removeAttribute('aria-modal');
+      for (const sibling of background.splice(0)) sibling.inert = false;
+    }
+    syncFullscreen();
+    fullscreen.focus({ preventScroll: true });
+  }
+
+  async function toggleFullscreen() {
+    if (frame.classList.contains('is-immersive')) {
+      setImmersive(false);
+      return;
+    }
+    if (document.fullscreenElement === frame) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (document.fullscreenEnabled && frame.requestFullscreen) {
+      try {
+        await frame.requestFullscreen();
+        return;
+      } catch {
+        // Use in-page fullscreen when the browser declines native fullscreen.
+      }
+    }
+    setImmersive(true);
   }
 
   previous.addEventListener('click', () => goToPage(current - 1));
@@ -56,9 +120,17 @@
     jump.reset();
   });
   reader.addEventListener('scroll', syncCurrentPage, { passive: true });
-  preview.addEventListener('toggle', fitLastPage);
+  preview.addEventListener('toggle', fitPages);
+  fullscreen.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  frame.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && frame.classList.contains('is-immersive')) {
+      event.preventDefault();
+      setImmersive(false);
+    }
+  });
 
-  const resize = new ResizeObserver(fitLastPage);
+  const resize = new ResizeObserver(fitPages);
   resize.observe(reader);
   resize.observe(lastPage);
   pageNumber.max = pages.length;

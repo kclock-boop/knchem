@@ -454,6 +454,20 @@ button, select { cursor: pointer; }
 @media screen {
   .meeting-reference #library:has(.notice-preview[open]) { grid-column: 1 / -1; }
   .notice-preview .application-pages img { max-width: 840px; }
+  body.has-immersive-notice { overflow: hidden; }
+  .notice-reader.is-immersive { position: fixed; inset: 0; z-index: 1000; }
+  .notice-reader:is(:fullscreen, .is-immersive) {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    height: 100dvh;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: var(--surface);
+  }
+  .notice-reader:is(:fullscreen, .is-immersive) :is(.notice-contents, .notice-preview-controls, .application-pages) { margin: 0; }
+  .notice-reader:is(:fullscreen, .is-immersive) .application-pages { min-height: 0; max-height: none; overscroll-behavior: contain; }
+  .notice-reader:is(:fullscreen, .is-immersive) .application-pages img { max-width: 1040px; }
 }
 .presentation-viewer { background: #f4f7fa; }
 .presentation-wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
