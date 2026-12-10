@@ -41,6 +41,15 @@
 
   previous.addEventListener('click', () => goToPage(current - 1));
   next.addEventListener('click', () => goToPage(current + 1));
+  for (const link of preview.querySelectorAll('.notice-contents a')) {
+    const index = pages.findIndex(page => `#${page.id}` === link.hash);
+    if (index === -1) continue;
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      goToPage(index);
+    });
+  }
   jump.addEventListener('submit', event => {
     event.preventDefault();
     goToPage(pageNumber.valueAsNumber - 1);

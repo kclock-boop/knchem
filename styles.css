@@ -439,6 +439,10 @@ button, select { cursor: pointer; }
 .application-pages img { display: block; width: 100%; height: auto; margin-inline: auto; background: white; }
 .application-pages img + img { margin-top: 8px; }
 .notice-preview { margin-bottom: 10px; }
+.notice-contents { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 8px; }
+.notice-contents strong { margin-inline-end: 4px; font-size: 13px; }
+.snapshot .notice-contents .button { display: inline-flex; width: auto; gap: 6px; margin-top: 0; padding-inline: 10px; }
+.notice-contents .button span { color: var(--muted); font-weight: 650; }
 .notice-preview-controls, .notice-preview-step, .notice-preview-jump { display: flex; align-items: center; gap: 8px; }
 .notice-preview-controls { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
 .notice-preview-controls .button { width: auto; }
