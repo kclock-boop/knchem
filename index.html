@@ -6,11 +6,11 @@
   <meta name="description" content="함안 ㈜경남케미컬 스마트공장 컨설팅 1차 킥오프 회의자료">
   <meta name="theme-color" content="#d8c7ae">
   <title>1차 킥오프 회의 | ㈜경남케미컬 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=notice-fullscreen">
+  <link rel="stylesheet" href="styles.css?v=plan-fullscreen">
   <link rel="stylesheet" href="chatbot.css">
   <script src="meeting.js" defer></script>
   <script src="site-menu.js?v=consulting-plan" defer></script>
-  <script src="notice-preview.js?v=notice-fullscreen" defer></script>
+  <script src="notice-preview.js?v=plan-fullscreen" defer></script>
   <script src="chatbot-knowledge.js" defer></script>
   <script src="chatbot.js" defer></script>
 </head>
@@ -223,12 +223,22 @@
                     <div><strong>경남케미컬 12회차 수행계획(안)</strong><small>PDF · 3쪽</small></div>
                     <a class="button outline" href="assets/knchem-12-session-plan.pdf" target="_blank" rel="noopener">PDF 새 탭에서 열기</a>
                   </div>
-                  <details class="application-preview">
+                  <details class="application-preview" data-pdf-preview>
                     <summary>수행계획 미리보기</summary>
-                    <div class="application-pages" role="region" aria-label="12회차 수행계획 3쪽 미리보기" tabindex="0">
-                      <img src="assets/consulting-plan-preview/page-1.webp" width="993" height="1404" alt="수행계획 1쪽. 1~4회차 착수 회의, 공정 흐름 확인, 작업시간 측정, 설비 정지 기록 진단" loading="lazy">
-                      <img src="assets/consulting-plan-preview/page-2.webp" width="993" height="1404" alt="수행계획 2쪽. 5~8회차 배치별 기록 대조, 개선 대안 비교, ERP 연계 설계와 시범 적용" loading="lazy">
-                      <img src="assets/consulting-plan-preview/page-3.webp" width="993" height="1404" alt="수행계획 3쪽. 9~12회차 효과 확인, 표준작업 정리, 구축 로드맵과 최종 보고" loading="lazy">
+                    <div class="pdf-preview-reader" id="plan-reader" role="region" aria-label="12회차 수행계획 보기 및 탐색">
+                      <div class="pdf-preview-controls" role="group" aria-label="수행계획 쪽 이동" hidden>
+                        <div class="pdf-preview-step">
+                          <button class="button outline" type="button" data-page-previous aria-controls="plan-pages" disabled>이전</button>
+                          <output aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 3쪽</output>
+                          <button class="button outline" type="button" data-page-next aria-controls="plan-pages">다음</button>
+                        </div>
+                        <button class="button outline" type="button" data-preview-fullscreen aria-controls="plan-reader">전체화면</button>
+                      </div>
+                      <div class="application-pages" id="plan-pages" role="region" aria-label="12회차 수행계획 3쪽 미리보기" tabindex="0">
+                        <img src="assets/consulting-plan-preview/page-1.webp" width="993" height="1404" alt="수행계획 1쪽. 1~4회차 착수 회의, 공정 흐름 확인, 작업시간 측정, 설비 정지 기록 진단" loading="lazy">
+                        <img src="assets/consulting-plan-preview/page-2.webp" width="993" height="1404" alt="수행계획 2쪽. 5~8회차 배치별 기록 대조, 개선 대안 비교, ERP 연계 설계와 시범 적용" loading="lazy">
+                        <img src="assets/consulting-plan-preview/page-3.webp" width="993" height="1404" alt="수행계획 3쪽. 9~12회차 효과 확인, 표준작업 정리, 구축 로드맵과 최종 보고" loading="lazy">
+                      </div>
                     </div>
                   </details>
                 </div>
@@ -340,9 +350,9 @@
               <a href="assets/smart-factory-2027-notice.pdf" target="_blank" rel="noopener">모집공고 PDF 열기</a>
               · <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1072666&amp;cbIdx=310" target="_blank" rel="noopener">공식 공고 페이지</a>
             </p>
-            <details class="application-preview notice-preview">
+            <details class="application-preview notice-preview" data-pdf-preview>
               <summary>모집공고 미리보기 · 28쪽</summary>
-              <div class="notice-reader" id="notice-reader" role="region" aria-label="모집공고 보기 및 탐색">
+              <div class="pdf-preview-reader" id="notice-reader" role="region" aria-label="모집공고 보기 및 탐색">
                 <nav class="notice-contents" aria-label="모집공고 목차">
                   <strong>목차</strong>
                   <a class="button outline" href="#notice-page-02">사업개요 <span>2쪽</span></a>
@@ -350,18 +360,18 @@
                   <a class="button outline" href="#notice-page-10">평가 및 추진절차 <span>10쪽</span></a>
                   <a class="button outline" href="#notice-page-18">문의기관 <span>18쪽</span></a>
                 </nav>
-                <div class="notice-preview-controls" role="group" aria-label="모집공고 쪽 이동" hidden>
-                  <div class="notice-preview-step">
-                    <button class="button outline" type="button" id="notice-previous" aria-controls="notice-pages" disabled>이전</button>
+                <div class="pdf-preview-controls" role="group" aria-label="모집공고 쪽 이동" hidden>
+                  <div class="pdf-preview-step">
+                    <button class="button outline" type="button" id="notice-previous" data-page-previous aria-controls="notice-pages" disabled>이전</button>
                     <output id="notice-current" aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 28쪽</output>
-                    <button class="button outline" type="button" id="notice-next" aria-controls="notice-pages">다음</button>
+                    <button class="button outline" type="button" id="notice-next" data-page-next aria-controls="notice-pages">다음</button>
                   </div>
                   <form class="notice-preview-jump" id="notice-jump">
                     <label for="notice-page-number">쪽 번호</label>
                     <input id="notice-page-number" type="number" inputmode="numeric" min="1" max="28" step="1" placeholder="1~28" required>
                     <button class="button primary" type="submit" aria-controls="notice-pages">이동</button>
                   </form>
-                  <button class="button outline" type="button" id="notice-fullscreen" aria-controls="notice-reader">전체화면</button>
+                  <button class="button outline" type="button" id="notice-fullscreen" data-preview-fullscreen aria-controls="notice-reader">전체화면</button>
                 </div>
                 <div class="application-pages" id="notice-pages" role="region" aria-label="2027년 스마트공장 구축사업 모집공고 28쪽 미리보기" tabindex="0">
                   <img src="assets/smart-factory-2027-preview/page-01.webp" width="992" height="1402" alt="모집공고 1쪽" loading="lazy">

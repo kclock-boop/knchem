@@ -1,16 +1,15 @@
-(() => {
-  const preview = document.querySelector('.notice-preview');
-  const frame = preview.querySelector('#notice-reader');
-  const reader = preview.querySelector('#notice-pages');
+document.querySelectorAll('[data-pdf-preview]').forEach(preview => {
+  const frame = preview.querySelector('.pdf-preview-reader');
+  const reader = frame.querySelector('.application-pages');
+  const controls = frame.querySelector('.pdf-preview-controls');
   const pages = [...reader.querySelectorAll('img')];
   const firstPage = pages[0];
   const lastPage = pages[pages.length - 1];
-  const previous = preview.querySelector('#notice-previous');
-  const next = preview.querySelector('#notice-next');
-  const counter = preview.querySelector('#notice-current');
-  const jump = preview.querySelector('#notice-jump');
-  const pageNumber = preview.querySelector('#notice-page-number');
-  const fullscreen = preview.querySelector('#notice-fullscreen');
+  const previous = controls.querySelector('[data-page-previous]');
+  const next = controls.querySelector('[data-page-next]');
+  const counter = controls.querySelector('output');
+  const jump = controls.querySelector('.notice-preview-jump');
+  const fullscreen = controls.querySelector('[data-preview-fullscreen]');
   const background = [];
   let current = 0;
   let pageHeight = 0;
@@ -38,7 +37,7 @@
 
     // Keep the last page reachable at the same reading line when it is shorter than the pane.
     const padding = Math.max(8, reader.clientHeight - firstPage.offsetTop - lastPage.offsetHeight);
-    reader.style.setProperty('--notice-page-end-padding', `${padding}px`);
+    reader.style.setProperty('--pdf-preview-end-padding', `${padding}px`);
     if (firstPage.offsetHeight !== pageHeight) {
       // Keep the reading position when fullscreen changes the width of each page.
       pageHeight = firstPage.offsetHeight;
@@ -63,7 +62,7 @@
 
   function setImmersive(enabled) {
     frame.classList.toggle('is-immersive', enabled);
-    document.body.classList.toggle('has-immersive-notice', enabled);
+    document.body.classList.toggle('has-immersive-pdf-preview', enabled);
     if (enabled) {
       frame.setAttribute('role', 'dialog');
       frame.setAttribute('aria-modal', 'true');
@@ -114,11 +113,15 @@
       goToPage(index);
     });
   }
-  jump.addEventListener('submit', event => {
-    event.preventDefault();
-    goToPage(pageNumber.valueAsNumber - 1);
-    jump.reset();
-  });
+  if (jump) {
+    const pageNumber = jump.querySelector('input');
+    pageNumber.max = pages.length;
+    jump.addEventListener('submit', event => {
+      event.preventDefault();
+      goToPage(pageNumber.valueAsNumber - 1);
+      jump.reset();
+    });
+  }
   reader.addEventListener('scroll', syncCurrentPage, { passive: true });
   preview.addEventListener('toggle', fitPages);
   fullscreen.addEventListener('click', toggleFullscreen);
@@ -133,6 +136,5 @@
   const resize = new ResizeObserver(fitPages);
   resize.observe(reader);
   resize.observe(lastPage);
-  pageNumber.max = pages.length;
-  preview.querySelector('.notice-preview-controls').hidden = false;
-})();
+  controls.hidden = false;
+});
