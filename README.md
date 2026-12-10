@@ -4,8 +4,9 @@
 
 ## 미리보기
 
-`index.html`을 브라우저에서 열면 됩니다. 설치와 빌드 과정 없이 오프라인에서도 열립니다.
+저장소를 ZIP으로 내려받아 압축을 푼 다음 `index.html`을 브라우저에서 엽니다. `assets` 폴더를 HTML 파일과 같은 위치에 두면 배너도 오프라인에서 표시됩니다.
 
-## GitHub에 올리기
+## 저장소 구성
 
-이 폴더 안의 `index.html`과 `README.md`를 [`kclock-boop/knchem`](https://github.com/kclock-boop/knchem)의 루트에 올리면 됩니다.
+- `index.html` — 첫 회의용 홈페이지
+- `assets/puzzle-banner.png` — 제공된 네 번째 화면 캡처. 상단 배너에는 퍼즐 이미지 부분을 표시합니다.
