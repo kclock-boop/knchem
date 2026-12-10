@@ -7,7 +7,7 @@
   --paper: #fff;
   --surface: #e8f1f9;
   --edge-accent: #285b90;
-  --hero-wash: 238 246 253;
+  --hero-wash: 216 199 174;
   --meeting-width: clamp(55.5rem, 47vw, 74rem);
   --meeting-tool-height: clamp(29px, 1.51vw, 38px);
   --font: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
@@ -51,7 +51,7 @@ button, select { cursor: pointer; }
 .meeting-options [aria-current="page"] { background: #e2f4ed; color: var(--teal); font-weight: 900; }
 
 .hero { position: relative; isolation: isolate; color: var(--ink); background: rgb(var(--hero-wash)); border-bottom: 1px solid var(--line); }
-.home-hero { border-top-width: 1px; }
+.home-hero { border-color: #a98369; border-top-width: 1px; color: #352822; }
 .hero-art { position: absolute; inset: 0 0 0 42%; z-index: -1; overflow: hidden; }
 .hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
 .hero-art::after {
@@ -71,11 +71,16 @@ button, select { cursor: pointer; }
   padding-block: clamp(10px, 0.56vw, 14px) clamp(12px, 0.64vw, 16px);
 }
 .home-brandline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.home-brandline .company-brand { padding: 7px 8px; background: white; font-size: clamp(17px, 0.92vw, 23px); font-weight: 900; line-height: 1.25; letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
-.home-program { padding: 4px 7px; border-radius: 5px; background: #dbeaf7; color: #214766; font-size: clamp(12px, 0.52vw, 13px); font-weight: 800; line-height: 1.4; }
+.home-brandline .company-brand { gap: 7px; padding: 4px 9px; background: #fffbf4; color: #51322d; font-size: clamp(20px, 1.13vw, 27px); font-weight: 900; line-height: 1.25; letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+.company-mark { display: grid; place-items: center; width: clamp(27px, 1.48vw, 34px); aspect-ratio: 1; flex: none; border-radius: 50%; background: #51322d; }
+.company-mark-art { position: relative; display: block; width: 80%; aspect-ratio: 1; overflow: hidden; }
+/* The first 63px of the wordmark after its 7px transparent margin contain the emblem. */
+.company-mark .company-mark-art img { position: absolute; top: 0; left: calc(-100% * 7 / 63); width: calc(100% * 452 / 63); height: auto; max-width: none; }
+.home-program { padding: 4px 7px; border-radius: 5px; background: #d6bb92; color: #4b3028; font-size: clamp(12px, 0.52vw, 13px); font-weight: 800; line-height: 1.4; }
 .home-hero .hero-copy { max-inline-size: min(100%, calc(var(--meeting-width) * 500 / 1184)); }
 .home-hero .hero-copy h1 { margin-top: 0; font-size: clamp(41px, 2.47vw, 62px); }
-.home-hero .hero-description { margin-top: 10px; font-size: clamp(13px, 0.6vw, 15px); }
+.home-hero .hero-description { margin-top: 10px; color: #513a30; font-size: clamp(13px, 0.6vw, 15px); }
+.home-hero .hero-consultants, .home-hero .hero-consultants strong { color: #513a30; }
 .hero-image-note { position: absolute; right: 14px; bottom: 10px; padding: 2px 8px; border-radius: 4px; color: #fff; background: #172631bd; font-size: 11px; }
 .home-main { display: flow-root; background: #f8f9fb; }
 .home-navigation { display: flow-root; background: #dcebf8; border-bottom: 1px solid #b9d1e5; }
@@ -674,6 +679,8 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .home-brandline { min-height: 0; margin-bottom: 2mm; padding: 0; background: none; }
   .home-hero .hero-inner { text-align: start; }
   .home-hero .hero-copy { max-inline-size: 100%; text-shadow: none; }
+  .home-brandline .company-brand { background: none; }
+  .company-mark { print-color-adjust: exact; }
   .home-hero .hero-consultants, .home-hero .hero-consultants strong, .home-hero .hero-description { color: var(--ink); }
   .home-hero .hero-description { max-width: none; margin: 2mm 0 0; font-size: 10pt; }
   .hero-image-note { display: none; }

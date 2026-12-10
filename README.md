@@ -10,4 +10,4 @@
 
 ## 이미지와 소리
 
-상단에는 두 번째 캡처에 쓰인 펠릿 사진을 참고 이미지로 표시합니다. 사진 출처는 [평택 경남케미칼 제품소개](https://www.knchem.co.kr/general_resin)입니다. 공장 메뉴 사진, 벽난로 카드와 징글벨은 [에스지서보 컨설팅 원본 템플릿](https://github.com/kclock-boop/sf_consulting)의 공용 시각·음원 자료입니다.
+상단의 원형 마크와 펠릿 사진은 제공된 캡처에서 지정한 참고 이미지입니다. 원본 출처는 [평택 경남케미칼 홈페이지](https://www.knchem.co.kr/)입니다. 공장 메뉴 사진, 벽난로 카드와 징글벨은 [에스지서보 컨설팅 원본 템플릿](https://github.com/kclock-boop/sf_consulting)의 공용 시각·음원 자료입니다.
