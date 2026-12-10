@@ -10,6 +10,7 @@ document.querySelectorAll('[data-pdf-preview]').forEach(preview => {
   const counter = controls.querySelector('output');
   const jump = controls.querySelector('.notice-preview-jump');
   const fullscreen = controls.querySelector('[data-preview-fullscreen]');
+  const summary = preview.querySelector('summary');
   const background = [];
   let current = 0;
   let pageHeight = 0;
@@ -28,6 +29,11 @@ document.querySelectorAll('[data-pdf-preview]').forEach(preview => {
     readingProgress = Math.min(1, Math.max(0, (readingLine - pageTop(pages[current])) / pageHeight));
     const label = `${current + 1} / ${pages.length}쪽`;
     if (counter.value !== label) counter.value = label;
+
+    const focused = document.activeElement;
+    if ((focused === previous && current === 0) || (focused === next && current === pages.length - 1)) {
+      reader.focus({ preventScroll: true });
+    }
     previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
   }
@@ -94,6 +100,7 @@ document.querySelectorAll('[data-pdf-preview]').forEach(preview => {
     if (document.fullscreenEnabled && frame.requestFullscreen) {
       try {
         await frame.requestFullscreen();
+        fullscreen.focus({ preventScroll: true });
         return;
       } catch {
         // Use in-page fullscreen when the browser declines native fullscreen.
@@ -123,18 +130,32 @@ document.querySelectorAll('[data-pdf-preview]').forEach(preview => {
     });
   }
   reader.addEventListener('scroll', syncCurrentPage, { passive: true });
+  reader.addEventListener('click', () => reader.focus({ preventScroll: true }));
+  summary.addEventListener('click', () => summary.focus({ preventScroll: true }));
   preview.addEventListener('toggle', fitPages);
   fullscreen.addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', syncFullscreen);
-  frame.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && frame.classList.contains('is-immersive')) {
+  document.addEventListener('keydown', event => {
+    const immersive = frame.classList.contains('is-immersive');
+    if (!preview.open || (!immersive && document.fullscreenElement !== frame && !preview.contains(event.target))) return;
+    if (event.key === 'Escape' && immersive) {
       event.preventDefault();
       setImmersive(false);
+      return;
     }
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
+
+    event.preventDefault();
+    syncCurrentPage();
+    goToPage(current + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 
   const resize = new ResizeObserver(fitPages);
   resize.observe(reader);
   resize.observe(lastPage);
+  previous.setAttribute('aria-keyshortcuts', 'ArrowLeft');
+  next.setAttribute('aria-keyshortcuts', 'ArrowRight');
   controls.hidden = false;
 });
