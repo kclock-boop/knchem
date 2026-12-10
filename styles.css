@@ -432,11 +432,25 @@ button, select { cursor: pointer; }
 .application-file-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .application-file-header small { display: block; color: var(--muted); }
 .application-file-header .button { width: auto; }
+.application-file-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .application-preview { margin-top: 9px; border-top: 1px solid var(--line); }
 .application-preview > summary { padding: 6px 0 2px; color: var(--teal); font-size: 14px; font-weight: 800; cursor: pointer; }
 .application-pages { max-height: clamp(300px, 60dvh, 680px); margin-top: 8px; padding: 8px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #e8f1f9; }
 .application-pages img { display: block; width: 100%; height: auto; margin-inline: auto; background: white; }
 .application-pages img + img { margin-top: 8px; }
+.presentation-viewer { background: #f4f7fa; }
+.presentation-wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.presentation-header { padding-block: 22px 17px; border-top: 1px solid var(--edge-accent); border-bottom: 1px solid var(--line); background: var(--paper); }
+.presentation-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 18px; }
+.presentation-return { color: var(--teal); font-size: 14px; text-underline-offset: 3px; }
+.presentation-heading h1 { margin-top: 4px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.24; letter-spacing: -.04em; }
+.presentation-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.presentation-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 14px; text-decoration: none; }
+.presentation-jump a:hover { border-color: var(--teal); color: var(--teal); }
+.presentation-slides { display: grid; gap: 16px; padding-block: 18px 30px; }
+.presentation-slide { margin: 0; scroll-margin-top: 16px; }
+.presentation-slide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.presentation-slide figcaption { margin-top: 4px; color: var(--muted); font-size: 13px; text-align: right; }
 .detail-intro { margin-bottom: 14px; }
 .agenda-infographic { margin: 0; break-inside: avoid; }
 .agenda-infographic a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -708,6 +722,8 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .agenda-item > summary, .agenda-item[open] > summary { display: flex; min-height: 0; padding: 2mm 3mm; border-bottom: 1px solid #dae3e6; break-inside: avoid; break-after: avoid; }
   .application-file { break-inside: avoid; }
   .application-file-header .button, .application-preview { display: none !important; }
+  .presentation-return, .presentation-heading .button, .presentation-jump { display: none; }
+  .presentation-slide { break-inside: avoid; }
   .agenda-item::details-content { content-visibility: visible !important; }
   .number { width: 7mm; height: 7mm; }
   .summary-copy strong { font-size: 11pt; }
