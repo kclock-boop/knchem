@@ -10,4 +10,4 @@
 
 ## 이미지와 소리
 
-상단은 제공된 캡처의 퍼즐 이미지 부분을 표시합니다. 공장 메뉴 사진, 벽난로 카드와 징글벨은 [에스지서보 컨설팅 원본 템플릿](https://github.com/kclock-boop/sf_consulting)의 공용 시각·음원 자료입니다.
+상단에는 두 번째 캡처에 쓰인 펠릿 사진을 참고 이미지로 표시합니다. 사진 출처는 [평택 경남케미칼 제품소개](https://www.knchem.co.kr/general_resin)입니다. 공장 메뉴 사진, 벽난로 카드와 징글벨은 [에스지서보 컨설팅 원본 템플릿](https://github.com/kclock-boop/sf_consulting)의 공용 시각·음원 자료입니다.
