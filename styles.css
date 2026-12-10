@@ -438,6 +438,11 @@ button, select { cursor: pointer; }
 .application-pages { max-height: clamp(300px, 60dvh, 680px); margin-top: 8px; padding: 8px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #e8f1f9; }
 .application-pages img { display: block; width: 100%; height: auto; margin-inline: auto; background: white; }
 .application-pages img + img { margin-top: 8px; }
+.notice-preview { margin-bottom: 10px; }
+@media screen {
+  .meeting-reference #library:has(.notice-preview[open]) { grid-column: 1 / -1; }
+  .notice-preview .application-pages img { max-width: 840px; }
+}
 .presentation-viewer { background: #f4f7fa; }
 .presentation-wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
 .presentation-header { padding-block: 22px 17px; border-top: 1px solid var(--edge-accent); border-bottom: 1px solid var(--line); background: var(--paper); }
