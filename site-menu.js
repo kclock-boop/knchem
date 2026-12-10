@@ -6,7 +6,7 @@
       ['차기 회의', [['2차 현장진단 준비', '#next-visit']]],
     ]],
     ['스마트공장 자료실', [
-      ['공공 안내', [['스마트공장 자료실', '#library'], ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'], ['경남테크노파크', 'https://www.gntp.or.kr/biz/smartFactory']]],
+      ['공공 안내', [['스마트공장 자료실', '#library'], ['2027년 스마트공장 구축사업', '#smart-factory-2027'], ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'], ['경남테크노파크', 'https://www.gntp.or.kr/biz/smartFactory']]],
     ]],
     ['기업 요청사항', [
       ['회의 준비', [['신청 목적', '#purpose'], ['수요기업 준비사항', '#prep'], ['자료 담당자·기한 합의', '#decisions']]],
