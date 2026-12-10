@@ -446,11 +446,38 @@ button, select { cursor: pointer; }
 .presentation-heading h1 { margin-top: 4px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.24; letter-spacing: -.04em; }
 .presentation-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .presentation-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 14px; text-decoration: none; }
-.presentation-jump a:hover { border-color: var(--teal); color: var(--teal); }
+.presentation-jump a:hover, .presentation-jump a[aria-current] { border-color: var(--teal); color: var(--teal); }
+.presentation-jump a[aria-current] { background: #e6f3ef; }
 .presentation-slides { display: grid; gap: 16px; padding-block: 18px 30px; }
 .presentation-slide { margin: 0; scroll-margin-top: 16px; }
 .presentation-slide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .presentation-slide figcaption { margin-top: 4px; color: var(--muted); font-size: 13px; text-align: right; }
+.presentation-deck.is-interactive { padding-block: 12px 22px; }
+.presentation-deck.is-interactive .presentation-slides { padding: 0; }
+.presentation-deck.is-interactive .presentation-slide { width: min(100%, max(540px, calc((100dvh - 254px) * 16 / 9))); margin-inline: auto; }
+.presentation-deck.is-interactive figcaption { display: none; }
+.presentation-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.presentation-step-controls { display: flex; align-items: center; gap: 8px; }
+.presentation-controls .button { width: auto; }
+.presentation-controls .button.outline { color: var(--ink); }
+.presentation-controls .button:disabled { opacity: .5; cursor: default; }
+.presentation-counter { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.presentation-deck.is-immersive { position: fixed; z-index: 30; inset: 0; }
+.presentation-viewer.has-immersive-deck { overflow: hidden; }
+.presentation-deck.is-interactive:is(:fullscreen, .is-immersive) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  width: 100%;
+  height: 100dvh;
+  padding: 12px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: #101f2e;
+  color: white;
+}
+.presentation-deck:is(:fullscreen, .is-immersive) .presentation-controls { grid-row: 2; margin: 0; }
+.presentation-deck:is(:fullscreen, .is-immersive) .presentation-slides { grid-row: 1; min-height: 0; overflow: hidden; }
+.presentation-deck.is-interactive:is(:fullscreen, .is-immersive) .presentation-slide { width: 100%; height: 100%; min-height: 0; }
+.presentation-deck:is(:fullscreen, .is-immersive) .presentation-slide img { width: 100%; height: 100%; object-fit: contain; border: 0; background: transparent; }
 .detail-intro { margin-bottom: 14px; }
 .agenda-infographic { margin: 0; break-inside: avoid; }
 .agenda-infographic a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -722,8 +749,10 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .agenda-item > summary, .agenda-item[open] > summary { display: flex; min-height: 0; padding: 2mm 3mm; border-bottom: 1px solid #dae3e6; break-inside: avoid; break-after: avoid; }
   .application-file { break-inside: avoid; }
   .application-file-header .button, .application-preview { display: none !important; }
-  .presentation-return, .presentation-heading .button, .presentation-jump { display: none; }
-  .presentation-slide { break-inside: avoid; }
+  .presentation-return, .presentation-heading .button, .presentation-jump, .presentation-controls { display: none !important; }
+  .presentation-deck.is-interactive .presentation-slide,
+  .presentation-deck.is-interactive .presentation-slide[hidden] { display: block !important; width: 100%; break-inside: avoid; }
+  .presentation-deck.is-interactive figcaption { display: block; }
   .agenda-item::details-content { content-visibility: visible !important; }
   .number { width: 7mm; height: 7mm; }
   .summary-copy strong { font-size: 11pt; }

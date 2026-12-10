@@ -6,7 +6,8 @@
   <meta name="description" content="경남케미컬 브레이크패드 원료 공정 개선 전후 PPT 6장 바로보기">
   <meta name="theme-color" content="#f4f7fa">
   <title>브레이크패드 원료 공정 개선 전후 | 경남케미컬 PPT 바로보기</title>
-  <link rel="stylesheet" href="styles.css?v=improvement-preview">
+  <link rel="stylesheet" href="styles.css?v=presentation-controls">
+  <script src="presentation-viewer.js" defer></script>
 </head>
 <body class="presentation-viewer">
   <header class="presentation-header">
@@ -28,31 +29,41 @@
       </nav>
     </div>
   </header>
-  <main class="presentation-wrap presentation-slides" aria-label="개선 전후 PPT 6장">
-    <figure class="presentation-slide" id="slide-1">
-      <img src="assets/improvement-preview/slide-1.webp" width="1280" height="720" alt="브레이크패드 원료 공정 개선 전후. 컨설턴트 문홍섭, 강사회." fetchpriority="high">
-      <figcaption>1 / 6</figcaption>
-    </figure>
-    <figure class="presentation-slide" id="slide-2">
-      <img src="assets/improvement-preview/slide-2.webp" width="1280" height="720" alt="원료 투입과 수작업 파쇄가 우선 진단 구간입니다. 작업 인원, 직접 작업시간, 대기시간과 이동 동선을 확인합니다." loading="lazy">
-      <figcaption>2 / 6</figcaption>
-    </figure>
-    <figure class="presentation-slide" id="slide-3">
-      <img src="assets/improvement-preview/slide-3.webp" width="1280" height="720" alt="원료 투입, 출탕 후 이동, 파쇄 및 투입의 현재 작업 방식과 개선 검토안을 비교합니다." loading="lazy">
-      <figcaption>3 / 6</figcaption>
-    </figure>
-    <figure class="presentation-slide" id="slide-4">
-      <img src="assets/improvement-preview/slide-4.webp" width="1280" height="720" alt="동일 배치번호로 현장 작업일지, 품질검사, ERP 실적을 대조하고 설비별 정지 이력을 남기는 개선안입니다." loading="lazy">
-      <figcaption>4 / 6</figcaption>
-    </figure>
-    <figure class="presentation-slide" id="slide-5">
-      <img src="assets/improvement-preview/slide-5.webp" width="1280" height="720" alt="수작업 시간, 비계획 설비 정지, 양품 처리량, 배치 기록 연결률을 같은 기준으로 측정합니다." loading="lazy">
-      <figcaption>5 / 6</figcaption>
-    </figure>
-    <figure class="presentation-slide" id="slide-6">
-      <img src="assets/improvement-preview/slide-6.webp" width="1280" height="720" alt="1차 회의에서 진단 범위, 준비 자료와 담당자, 현장 측정 일정을 정합니다." loading="lazy">
-      <figcaption>6 / 6</figcaption>
-    </figure>
+  <main class="presentation-wrap presentation-deck" id="presentation-deck" aria-label="개선 전후 PPT 6장">
+    <div class="presentation-controls" role="group" aria-label="발표 조작" hidden>
+      <div class="presentation-step-controls">
+        <button class="button outline" type="button" id="slide-previous" aria-label="이전 슬라이드" aria-controls="presentation-slides">이전</button>
+        <output class="presentation-counter" id="slide-counter" aria-live="polite" aria-atomic="true">1 / 6</output>
+        <button class="button primary" type="button" id="slide-next" aria-label="다음 슬라이드" aria-controls="presentation-slides">다음</button>
+      </div>
+      <button class="button outline" type="button" id="presentation-fullscreen" aria-controls="presentation-deck">전체화면</button>
+    </div>
+    <div class="presentation-slides" id="presentation-slides">
+      <figure class="presentation-slide" id="slide-1">
+        <img src="assets/improvement-preview/slide-1.webp" width="1280" height="720" alt="브레이크패드 원료 공정 개선 전후. 컨설턴트 문홍섭, 강사회." fetchpriority="high">
+        <figcaption>1 / 6</figcaption>
+      </figure>
+      <figure class="presentation-slide" id="slide-2">
+        <img src="assets/improvement-preview/slide-2.webp" width="1280" height="720" alt="원료 투입과 수작업 파쇄가 우선 진단 구간입니다. 작업 인원, 직접 작업시간, 대기시간과 이동 동선을 확인합니다.">
+        <figcaption>2 / 6</figcaption>
+      </figure>
+      <figure class="presentation-slide" id="slide-3">
+        <img src="assets/improvement-preview/slide-3.webp" width="1280" height="720" alt="원료 투입, 출탕 후 이동, 파쇄 및 투입의 현재 작업 방식과 개선 검토안을 비교합니다.">
+        <figcaption>3 / 6</figcaption>
+      </figure>
+      <figure class="presentation-slide" id="slide-4">
+        <img src="assets/improvement-preview/slide-4.webp" width="1280" height="720" alt="동일 배치번호로 현장 작업일지, 품질검사, ERP 실적을 대조하고 설비별 정지 이력을 남기는 개선안입니다.">
+        <figcaption>4 / 6</figcaption>
+      </figure>
+      <figure class="presentation-slide" id="slide-5">
+        <img src="assets/improvement-preview/slide-5.webp" width="1280" height="720" alt="수작업 시간, 비계획 설비 정지, 양품 처리량, 배치 기록 연결률을 같은 기준으로 측정합니다.">
+        <figcaption>5 / 6</figcaption>
+      </figure>
+      <figure class="presentation-slide" id="slide-6">
+        <img src="assets/improvement-preview/slide-6.webp" width="1280" height="720" alt="1차 회의에서 진단 범위, 준비 자료와 담당자, 현장 측정 일정을 정합니다.">
+        <figcaption>6 / 6</figcaption>
+      </figure>
+    </div>
   </main>
 </body>
 </html>
