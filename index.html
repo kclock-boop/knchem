@@ -6,7 +6,7 @@
   <meta name="description" content="함안 ㈜경남케미컬 스마트공장 컨설팅 1차 킥오프 회의자료">
   <meta name="theme-color" content="#d8c7ae">
   <title>1차 킥오프 회의 | ㈜경남케미컬 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=plan-fullscreen">
+  <link rel="stylesheet" href="styles.css?v=pdf-key-hints">
   <link rel="stylesheet" href="chatbot.css">
   <script src="meeting.js" defer></script>
   <script src="site-menu.js?v=consulting-plan" defer></script>
@@ -166,6 +166,7 @@
                           <output aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 3쪽</output>
                           <button class="button outline" type="button" data-page-next aria-controls="application-pages">다음</button>
                         </div>
+                        <span class="pdf-preview-hint">← 이전 쪽 · → 다음 쪽<span class="pdf-preview-escape"> · Esc로 종료</span></span>
                         <button class="button outline" type="button" data-preview-fullscreen aria-controls="application-reader">전체화면</button>
                       </div>
                       <div class="application-pages" id="application-pages" role="region" aria-label="신청서 3쪽 미리보기" tabindex="0">
@@ -242,6 +243,7 @@
                           <output aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 3쪽</output>
                           <button class="button outline" type="button" data-page-next aria-controls="plan-pages">다음</button>
                         </div>
+                        <span class="pdf-preview-hint">← 이전 쪽 · → 다음 쪽<span class="pdf-preview-escape"> · Esc로 종료</span></span>
                         <button class="button outline" type="button" data-preview-fullscreen aria-controls="plan-reader">전체화면</button>
                       </div>
                       <div class="application-pages" id="plan-pages" role="region" aria-label="12회차 수행계획 3쪽 미리보기" tabindex="0">
@@ -376,6 +378,7 @@
                     <output id="notice-current" aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 28쪽</output>
                     <button class="button outline" type="button" id="notice-next" data-page-next aria-controls="notice-pages">다음</button>
                   </div>
+                  <span class="pdf-preview-hint">← 이전 쪽 · → 다음 쪽<span class="pdf-preview-escape"> · Esc로 종료</span></span>
                   <form class="notice-preview-jump" id="notice-jump">
                     <label for="notice-page-number">쪽 번호</label>
                     <input id="notice-page-number" type="number" inputmode="numeric" min="1" max="28" step="1" placeholder="1~28" required>

@@ -448,6 +448,8 @@ button, select { cursor: pointer; }
 .pdf-preview-controls .button { width: auto; }
 .pdf-preview-controls .button:disabled { opacity: .5; cursor: default; }
 .pdf-preview-controls output { min-width: 66px; text-align: center; font-variant-numeric: tabular-nums; }
+.pdf-preview-hint { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.pdf-preview-escape { display: none; }
 .notice-preview-jump label { font-size: 13px; }
 .notice-preview-jump input { width: 64px; min-height: 44px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .pdf-preview-reader .application-pages { position: relative; padding-bottom: var(--pdf-preview-end-padding, 8px); }
@@ -466,9 +468,13 @@ button, select { cursor: pointer; }
     background: var(--surface);
   }
   .notice-preview .pdf-preview-reader:is(:fullscreen, .is-immersive) { grid-template-rows: auto auto minmax(0, 1fr); }
+  .pdf-preview-reader:is(:fullscreen, .is-immersive) .pdf-preview-escape { display: inline; }
   .pdf-preview-reader:is(:fullscreen, .is-immersive) :is(.notice-contents, .pdf-preview-controls, .application-pages) { margin: 0; }
   .pdf-preview-reader:is(:fullscreen, .is-immersive) .application-pages { min-height: 0; max-height: none; overscroll-behavior: contain; }
   .pdf-preview-reader:is(:fullscreen, .is-immersive) .application-pages img { max-width: 1040px; }
+}
+@media (max-width: 640px) {
+  .pdf-preview-hint { flex-basis: 100%; order: 1; }
 }
 .presentation-viewer { background: #f4f7fa; }
 .presentation-wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
