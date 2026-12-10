@@ -439,6 +439,14 @@ button, select { cursor: pointer; }
 .application-pages img { display: block; width: 100%; height: auto; margin-inline: auto; background: white; }
 .application-pages img + img { margin-top: 8px; }
 .notice-preview { margin-bottom: 10px; }
+.notice-preview-controls, .notice-preview-step, .notice-preview-jump { display: flex; align-items: center; gap: 8px; }
+.notice-preview-controls { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
+.notice-preview-controls .button { width: auto; }
+.notice-preview-controls .button:disabled { opacity: .5; cursor: default; }
+.notice-preview-controls output { min-width: 66px; text-align: center; font-variant-numeric: tabular-nums; }
+.notice-preview-jump label { font-size: 13px; }
+.notice-preview-jump input { width: 64px; min-height: 44px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.notice-preview .application-pages { position: relative; padding-bottom: var(--notice-page-end-padding, 8px); }
 @media screen {
   .meeting-reference #library:has(.notice-preview[open]) { grid-column: 1 / -1; }
   .notice-preview .application-pages img { max-width: 840px; }
